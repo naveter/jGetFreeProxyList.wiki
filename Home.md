@@ -18,8 +18,8 @@ For example, your app have to send a lot of HTTP queries for some hosts, but you
 1. jGetFreeProxyList checks every proxy through popular sites you set up;
 1. jGetFreeProxyList return in your app list of checked proxies.
 
-[[How it works in library]](https://sourceforge.net/p/jgetfreeproxylist/wiki/How%20it%20works%20in%20library/)
-[[How it use in GUI application]](https://sourceforge.net/p/jgetfreeproxylist/wiki/How%20it%20use%20in%20GUI%20application/)
+[[How it works in library]]
+[[How it use in GUI application]]
 
 ### Getting start
 
