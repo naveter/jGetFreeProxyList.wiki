@@ -18,7 +18,7 @@ For example, your app have to send a lot of HTTP queries for some hosts, but you
 1. jGetFreeProxyList checks every proxy through popular sites you set up;
 1. jGetFreeProxyList return in your app list of checked proxies.
 
-[[How it works in library]]
+[[How it works in library]] <br>
 [[How it use in GUI application]]
 
 ### Getting start
@@ -121,7 +121,7 @@ Note, when you add new URL-page and RegExp pattern for parse it, is highly recom
 
 Be aware, if returned ArrayList is empty, that means yours RegExp setted by setPatternString(String PatternString) is wrong and you must try other RegExp.
 
-Each public class and methods in this library well-documented. See full documentation in [library archive](https://sourceforge.net/projects/jgetfreeproxylist/files/)
+Each public class and methods in this library well-documented. 
 
 ### Test GUI
 
