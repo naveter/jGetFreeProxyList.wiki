@@ -18,16 +18,16 @@ For example, your app have to send a lot of HTTP queries for some hosts, but you
 1. jGetFreeProxyList checks every proxy through popular sites you set up;
 1. jGetFreeProxyList return in your app list of checked proxies.
 
+[[How it works in library]](https://sourceforge.net/p/jgetfreeproxylist/wiki/How%20it%20works%20in%20library/)
+[[How it use in GUI application]](https://sourceforge.net/p/jgetfreeproxylist/wiki/How%20it%20use%20in%20GUI%20application/)
+
 ### Getting start
 
 Add jGetFreeProxyList.jar library to your Java progect and import it in code.
 
 Firstly, you need to set handlers and create a instance of jGetFreeProxyList:
 
-
-`some code`
-
-`
+<pre>
 // Create instance with listener
 jGetFreeProxyList jGetFreeProxyList = new jGetFreeProxyList(
 
@@ -54,11 +54,11 @@ jGetFreeProxyList jGetFreeProxyList = new jGetFreeProxyList(
         }
     }
 );
-`
+</pre>
 
 In second, you have to run processes:
 
-`
+<pre>
 try {
 
     // There you can adjust settings, see manual.
@@ -75,15 +75,15 @@ catch(Exception e) {
 
     System.out.println(e.getMessage());
 }
-`
+</pre>
 
-Of course, in GUI application it have to run in different thread. See [[How it use in GUI application]](https://sourceforge.net/p/jgetfreeproxylist/wiki/How%20it%20use%20in%20GUI%20application/) or testGUI source code in jGetFreeProxyList archive for more details.
+Of course, in GUI application it have to run in different thread. See [[How it use in GUI application]] or testGUI source code in jGetFreeProxyList archive for more details.
 
 ### How to setting up
 
 Simple example to setting up jGetFreeProxyList:
 
-`
+<pre>
 // Set up sites to test each proxy. 
 Settings.TestByUrls.clear();
 Settings.TestByUrls.add(new URL("http://google.com"));
@@ -96,9 +96,48 @@ Settings.GetProxyUrls.add(new InfoUrl(new URL("http://samair.ru/proxy/")));
 Settings.GetProxyUrls.add(new InfoUrl(new URL("http://proxydb.net/")));
 
 // For more details see documentation for Settings.
-`
+</pre>
 
+All settings is static, that means you can not run two different instances of jGetFreeProxyList with different settings. But you can run many different instances to check the same settings. It can be useful for reach more assurance.
 
+You can set up [RegExp](https://en.wikipedia.org/wiki/Regular_expression) pattern to parse page and get list of proxies. For example, some page has next html with proxy IP and port:
+
+![](https://sourceforge.net/p/jgetfreeproxylist/wiki/Home/attachment/htmlExample.JPG)
+
+Now, you can add this page to jGetFreeProxyList settings:
+
+<pre>
+InfoUrl iu = new InfoUrl(new URL("https://www.us-proxy.org/"));
+String p = "<td>([0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3})</td>\\s*<td>([0-9]+)</td>";
+iu.setPatternString(p);
+
+// When will test new Url and RegExp for parse it, you must check whether it work right
+// ArrayList<ProxyItem> testList = iu.test();
+
+Settings.GetProxyUrls.add(iu);
+</pre>
+
+Note, when you add new URL-page and RegExp pattern for parse it, is highly recommend on development stage to check once with InfoUrl.test() method to know whether this pattern work right or not. In the future this check is not need.
+
+Be aware, if returned ArrayList is empty, that means yours RegExp setted by setPatternString(String PatternString) is wrong and you must try other RegExp.
+
+Each public class and methods in this library well-documented. See full documentation in [library archive](https://sourceforge.net/projects/jgetfreeproxylist/files/)
+
+### Test GUI
+
+For test purposes you can run testGUI app. It is GUI-app uses jGetFreeProxyList library and can show you that all work well.
+
+![](https://sourceforge.net/p/jgetfreeproxylist/wiki/Home/attachment/testGUI.JPG)
+
+### Git content
+
+Git-repository contain two progects: jGetFreeProxyList and testGUI.
+For your information you can see how possible to use jGetFreeProxyList in:
+
+<pre>
+trunk/jGetFreeProxyList/src/jGetFreeProxyList/jGetFreeProxyList.java main()
+trunk/testGUI/src/testgui/MainForm.java jButtonStartActionPerformed()
+</pre>
 
 
 
