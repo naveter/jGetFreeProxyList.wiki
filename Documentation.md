@@ -102,7 +102,7 @@ All settings is static, that means you can not run two different instances of jG
 
 You can set up [RegExp](https://en.wikipedia.org/wiki/Regular_expression) pattern to parse page and get list of proxies. For example, some page has next html with proxy IP and port:
 
-![](https://sourceforge.net/p/jgetfreeproxylist/wiki/Home/attachment/htmlExample.JPG)
+![](https://github.com/naveter/jGetFreeProxyList/blob/master/testGUI/src/images/htmlExample.jpg)
 
 Now, you can add this page to jGetFreeProxyList settings:
 
@@ -127,7 +127,7 @@ Each public class and methods in this library well-documented.
 
 For test purposes you can run testGUI app. It is GUI-app uses jGetFreeProxyList library and can show you that all work well.
 
-![](https://sourceforge.net/p/jgetfreeproxylist/wiki/Home/attachment/testGUI.JPG)
+![](https://github.com/naveter/jGetFreeProxyList/blob/master/testGUI/src/images/testGUI.JPG)
 
 ### Git content
 
